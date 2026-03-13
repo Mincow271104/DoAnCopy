@@ -1,0 +1,8 @@
+/node_modules
+/.idea
+.idea/
+.env
+.vscode
+/keys.json
+/ganache-data
+/truffle_project/build

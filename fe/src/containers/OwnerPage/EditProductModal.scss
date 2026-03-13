@@ -1,0 +1,253 @@
+.f {
+  display: flex;
+}
+
+.create-product-modal {
+  .modal-dialog {
+    max-width: 900px;
+  }
+  .modal-body {
+    .modal-content {
+      border: none;
+      width: 100%;
+      p {
+        margin: 5px;
+      }
+      .modal-content-add-img {
+        .f {
+          display: flex;
+          gap: 1rem;
+          flex-wrap: wrap;
+        }
+        .modal-content-add-img-item {
+          position: relative;
+          img {
+            max-width: 9rem;
+            margin-right: 10px;
+          }
+          .delete-img {
+            margin-top: 0.2rem;
+            margin-left: -3.6rem;
+            position: relative;
+            background-color: red;
+            border-radius: 25px;
+            height: 30px;
+            width: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+          }
+        }
+        .add-img {
+          width: 9rem;
+          height: 9rem;
+
+          background-color: aliceblue;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          .add-img-label {
+            font-size: 4rem;
+            cursor: pointer;
+          }
+        }
+      }
+      .modal-content-edit-name {
+        input {
+          width: 662px;
+          padding: 5px;
+          margin-right: 10px;
+          border-radius: 5px;
+        }
+      }
+      .modal-content-add-category {
+        select {
+          width: 12rem;
+          border-radius: 5px;
+          padding: 5px;
+        }
+      }
+      .modal-content-add-pettype {
+        p {
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+        }
+        .pettype-checkboxes {
+          margin-right: 1rem;
+          .custom-checkbox {
+            // Ẩn checkbox mặc định
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 2rem; // Kích thước checkbox lớn hơn
+            height: 2rem;
+            margin: 0 8px 0 0; // Khoảng cách với label
+            position: relative;
+            outline: none;
+            cursor: pointer;
+
+            // Tạo hình checkbox tùy chỉnh
+            &:before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              border: 2px solid #ccc; // Viền checkbox
+              border-radius: 4px; // Bo góc
+              background-color: #fff;
+              box-sizing: border-box;
+              transition: all 0.2s ease;
+            }
+
+            // Khi checkbox được chọn
+            &:checked:before {
+              border-color: #007bff; // Màu viền khi checked
+              background-color: #007bff; // Màu nền khi checked
+            }
+
+            // Tạo dấu check
+            &:checked:after {
+              content: '\2713'; // Ký tự dấu check (✓)
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              color: #fff; // Màu dấu check
+              font-size: 16px; // Kích thước dấu check
+              font-weight: bold;
+            }
+
+            // Hover state
+            &:hover:before {
+              border-color: #0056b3; // Màu viền khi hover
+            }
+
+            // Focus state
+            &:focus:before {
+              box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); // Hiệu ứng khi focus
+            }
+
+            // Disabled state
+            &:disabled:before {
+              border-color: #ddd;
+              background-color: #f5f5f5;
+              cursor: not-allowed;
+            }
+          }
+
+          // Style cho container nếu cần (ví dụ: chứa checkbox và label)
+          .checkbox-container {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 16px;
+          }
+          label {
+            margin-right: 1rem;
+          }
+          p {
+            cursor: pointer;
+          }
+        }
+      }
+      .modal-content-add-main-price {
+        margin-right: 1.5rem;
+        input {
+          width: 203.1px;
+          padding: 5px;
+          padding-right: 0;
+          border-radius: 5px;
+        }
+      }
+      .modal-content-add-type-price {
+        .product-detail-table {
+          margin-top: 1rem;
+          .table {
+            width: 100%;
+            border-collapse: collapse;
+            thead {
+              tr {
+                th:nth-child(1) {
+                  width: 17%;
+                }
+                th:nth-child(2) {
+                  width: 17%;
+                }
+                th:nth-child(3) {
+                  width: 17%;
+                }
+                th:nth-child(4) {
+                  width: 17%;
+                }
+              }
+            }
+            th,
+            td {
+              border: 1px solid #ccc;
+              padding: 0.5rem;
+              text-align: left;
+            }
+            th {
+              background: #f8f8f8;
+            }
+            input,
+            select {
+              width: 100%;
+              padding: 0.3rem;
+              border: 1px solid #ccc;
+              border-radius: 5px;
+            }
+            .edit-detail,
+            .save-detail {
+              padding: 0.3rem 0.6rem;
+              border: none;
+              border-radius: 5px;
+              cursor: pointer;
+            }
+            .edit-detail {
+              background: #007bff;
+              color: white;
+            }
+            .save-detail {
+              background: #28a745;
+              color: white;
+            }
+            .add-detail-btn {
+              background: #007bff;
+              color: white;
+              border: none;
+              padding: 0.5rem 1rem;
+              cursor: pointer;
+              border-radius: 5px;
+            }
+            .add-detail-btn.cancel {
+              background: #dc3545;
+            }
+          }
+        }
+        .add-detail {
+          display: block;
+          margin-top: 0.5rem;
+        }
+      }
+      .modal-content-add-info {
+        textarea {
+          width: 54.5rem;
+          padding: 5px;
+          border-radius: 5px;
+          height: 100px;
+        }
+      }
+      .modal-content-add-name {
+        input {
+          width: 54.5rem;
+        }
+      }
+    }
+  }
+}
